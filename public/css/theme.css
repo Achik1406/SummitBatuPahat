@@ -803,56 +803,78 @@ small {
 .gallery {
   padding: 40px 20px;
   background-color: #f7f7f7;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
+}.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.item {
-  overflow: hidden;
-  border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
 }
 
 .item img {
-  width: 100%;
-  display: block;
-  object-fit: cover;
-  height: 100%;
-  transition: transform 0.3s ease;
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.3s ease;
 }
 
 .item img:hover {
-  transform: scale(1.05);
+    transform: scale(1.05);
 }
 
-/* Span modifiers */
-.span-2 {
-  grid-column: span 1;
+/* Spans */
+.span-4 {
+    grid-column: span 4;
 }
 
-.span-3 {
-  grid-column: span 3;
+.span-6 {
+    grid-column: span 6;
 }
 
-/* Responsive */
+.span-12 {
+    grid-column: span 12;
+}
+
+/* Tab Visibility */
+.tab-labels-wrapper {
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0px;
+    z-index: 999;
+    background: white;
+    border-bottom: 1px solid #ccc;
+}
+
+.tab-labels {
+    display: flex;
+    gap: 20px; /* space between labels */
+}
+
+.tab-labels label {
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.tab-labels label.active {
+    font-weight: bold;
+    border-color: black;
+}
+
+
 @media (max-width: 768px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .span-2,
-  .span-3 {
-    grid-column: span 1;
-  }
+    .span-4, .span-6, .span-12 {
+        grid-column: span 12;
+    }
 }
+
 
 /** gallery **/
 

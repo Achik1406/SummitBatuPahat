@@ -123,7 +123,7 @@
             
             responsive: true,
             ajax: {
-                url: "{{ route('admin.rooms.data') }}",
+                url: "{{ route('admin.gallery.data') }}",
                 type: "GET",
                 dataType: "json",
                 dataSrc: 'data',
@@ -137,16 +137,18 @@
             columns: [
                 { data: 'id' },
                 { data: 'category' },
-                { data: 'summary' },
                 {
-                    data: 'image',
+                    data: 'filename',
+                        render: function(data, type, row) {
+                            return '<img src="' + data + '" style="width: 80px; height: auto;" />';
+                    }
                     
                 },
                 {
                     data: null,
                     render: function(data) {
                         return `
-                            <a href="/admin/rooms/${data.id}/edit" class="btn btn-success btn-icon btn-sm ms-1">
+                            <a href="/admin/gallery/${data.id}/edit" class="btn btn-success btn-icon btn-sm ms-1">
                                 <i class="fa fa-edit"></i>
                             </a>
                             <button class="btn btn-danger btn-icon btn-sm ms-1" onclick="onDeleteBtn(${data.id})">
@@ -191,7 +193,7 @@
             if (isConfirm) {
                 $.ajax({
                     type: "DELETE",
-                    url: `/admin/rooms/${id}`,
+                    url: `/admin/gallery/${id}`,
                     headers: {
                         'X-CSRF-TOKEN': "{{ csrf_token() }}"
                     },
@@ -200,7 +202,7 @@
                         Swal.fire({
                             icon: 'success',
                             title: 'Deleted!',
-                            text: 'Room has been deleted successfully.',
+                            text: 'Image has been deleted successfully.',
                             timer: 3000,
                             timerProgressBar: true
                         });
@@ -209,7 +211,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Failed!',
-                            text: 'Failed to delete the room.',
+                            text: 'Failed to delete the image.',
                             timer: 3000,
                             timerProgressBar: true
                         });

@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\RoomController;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Controllers\ImageController;
+use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\MeetingEventController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
 
@@ -16,11 +18,12 @@ Route::view('/facilities', 'facilities')->name('facilities');
 Route::view('/attraction', 'attraction')->name('attraction');
 Route::view('/promotion', 'promotion')->name('promotion');
 Route::view('/meeting-event', 'meeting-event')->name('events');
-Route::view('/gallery', 'gallery')->name('gallery');
+
 Route::view('/contact', 'contact')->name('contact');
 
 
 Route::get('/accommodation', [RoomController::class, 'accommodation'])->name('accommodation');
+Route::get('/gallery', [GalleryController::class, 'gallery'])->name('gallery');
 
 
 
@@ -58,6 +61,13 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::get('/rooms/{room}/edit', [RoomController::class, 'edit'])->name('admin.rooms.edit');
     Route::patch('/rooms/{room}', [RoomController::class, 'update'])->name('admin.rooms.update');
     Route::delete('/rooms/{room}', [RoomController::class, 'destroy'])->name('admin.rooms.destroy');
+
+    Route::get('/meetings/create',function(){return view('admin.meeting-event.create-meeting');})->name('admin.meetings.create-meeting');
+    Route::post('/meetings',[MeetingEventController::class,'store'])->name('admin.meetings.store');
+    Route::get('/meetings/data',[MeetingEventController::class,'data'])->name('admin.meetings.data');
+    Route::get('/meetings/{meeting}/edit',[MeetingEventController::class,'edit'])->name('admin.meetings.edit');
+    Route::patch('/meetings/{meeting}',[MeetingEventController::class,'update'])->name('admin.meetings.update');
+    Route::delete('/meetings/{meeting}',[MeetingEventController::class,'destroy'])->name('admin.meetings.destroy');
 
     Route::get('/gallery/create', fn() => view('admin.gallery.create-gallery'))->name('admin.gallery.create-gallery');
     Route::post('/gallery', [GalleryController::class, 'store'])->name('admin.gallery.store');

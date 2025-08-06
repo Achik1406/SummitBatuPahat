@@ -60,10 +60,28 @@ document.addEventListener("DOMContentLoaded", function () {
     // Dark mode toggle
     const switchMode = document.getElementById('switch-mode');
     if (switchMode) {
+        // Load saved theme preference
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark');
+            switchMode.checked = true;
+        } else {
+            document.body.classList.remove('dark');
+            switchMode.checked = false;
+        }
+
+        // Toggle theme and save preference
         switchMode.addEventListener('change', function () {
-            document.body.classList.toggle('dark', this.checked);
+            if (this.checked) {
+                document.body.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            }
         });
     }
+
 
     // Notifications & profile menus
     const notificationBtn = document.querySelector('.notification');

@@ -55,15 +55,22 @@
             </div>
         </div>
         <div class="panel-body">
-            <form id="ccrt" action="" method="post" class="form-horizontal" data-parsley-validate="true" name="review-update-form" novalidate="">
+            <form id="ccrt" action="{{ route('admin.gallery.store') }}" method="post" class="form-horizontal" data-parsley-validate="true" name="review-update-form" novalidate="">
                 @csrf
 
                 <div class="form-group row mb-3">
-                    <label class="col-lg-2 col-form-label form-label" for="title">Category * :</label>
+                    <label class="col-lg-2 col-form-label form-label" for="category">Category * :</label>
                     <div class="col-lg-8">
-                        <input class="form-control" type="text" id="titile" name="title" placeholder="Required" data-parsley-required="true">
+                        <select class="form-control" id="category" name="category" data-parsley-required="true">
+                            <option value="">-- Select Category --</option>
+                            <option value="hi-tea">Hi-Tea</option>
+                            <option value="room">Room</option>
+                            <option value="meeting-event">Meeting/Event</option>
+                            <option value="other">Other</option>
+                        </select>
                     </div>
                 </div>
+
 
                  <label class="col-lg-2 col-form-label form-label" for="title">Upload Picture Here</label>
                 <div class="mb-3 dropzone" id="dropzone">
